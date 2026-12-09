@@ -9,5 +9,7 @@ public class Main {
         slist.addFirst("Nebras");
         System.out.println(slist.getFirst());
         System.out.println(slist.getLast());
+        slist.removeFirst();
+        slist.display();
     }
 }
