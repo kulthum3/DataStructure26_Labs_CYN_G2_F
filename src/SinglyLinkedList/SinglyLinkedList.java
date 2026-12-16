@@ -51,7 +51,24 @@ public void addLast(E data){
     tail=newNode;
     size++;
 }
-
+public E removeLast(){
+    if (isEmpty())return null;
+    E delete=tail.getData();
+    if(head==tail)
+    {
+        head=null;
+        tail=null;}
+    else {
+        Node<E> temp=head;
+        while (temp.getNext()!=tail){
+            temp=temp.getNext();
+        }
+        temp.setNext(null);
+        tail=temp;
+    }
+    size--;
+    return delete;
+}
 
 public E getLast(){
         return tail.getData();
