@@ -25,6 +25,10 @@ public class CircularLinkedList<E> {
      size++;
  }
 
+
+
+
+
 class Node<E>{
     private E data;
     private Node<E> next;
