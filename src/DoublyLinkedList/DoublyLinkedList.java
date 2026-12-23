@@ -16,6 +16,7 @@ private void addBetween(Node<E> p, E data , Node<E> n){
      n.setPrev(newNode);
      size++;
 }
+
 public void addFirst(E data){
      addBetween(header,data,header.getNext());
 }
