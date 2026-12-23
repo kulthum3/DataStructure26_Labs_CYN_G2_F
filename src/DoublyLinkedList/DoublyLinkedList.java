@@ -10,21 +10,6 @@ public class DoublyLinkedList<E> {
         trailer=new Node(header,null,null);
         header.setNext(trailer);
     }
-private void addBetween(Node<E> p, E data , Node<E> n){
-     Node<E> newNode=new Node(p,data,n);
-     p.setNext(newNode);
-     n.setPrev(newNode);
-     size++;
-}
-
-public void addFirst(E data){
-     addBetween(header,data,header.getNext());
-}
-public void addLast(E data){
-        addBetween(trailer.getPrev(),data,trailer);
-    }
-
-
 public int size(){
         return size;
     }
@@ -32,6 +17,52 @@ public boolean isEmpty(){
         return size()==0;
     }
 
+private void addBetween(Node<E> p, E data , Node<E> n){
+     Node<E> newNode=new Node(p,data,n);
+     p.setNext(newNode);
+     n.setPrev(newNode);
+     size++;
+}
+public void addFirst(E data){
+     addBetween(header,data,header.getNext());
+}
+public void addLast(E data){
+        addBetween(trailer.getPrev(),data,trailer);
+    }
+public E getFirst(){
+     return header.getNext().getData();
+}
+public E getLast(){
+        return trailer.getPrev().getData();
+    }
+private E remove(Node<E> deletedNode){
+     if (isEmpty())return null;
+     E delete =deletedNode.getData();
+     Node<E> p=deletedNode.getPrev();
+     Node<E> n=deletedNode.getNext();
+     p.setNext(n);
+     n.setPrev(p);
+     size--;
+     return delete;
+}
+public E removeFirst(){
+     return remove(header.getNext());
+}
+public E removeLast(){
+        return remove(trailer.getPrev());
+    }
+public void display(){
+     if(!isEmpty()){
+         System.out.print("null<--header<-->");
+         Node<E> temp=header.getNext();
+         while (temp!=trailer){
+             System.out.print(temp.getData()+"<-->");
+             temp=temp.getNext();
+         }
+         System.out.print("trailer-->null");
+     }
+
+}
 
 class Node<E>{
     private Node<E> prev;
