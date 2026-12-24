@@ -1,3 +1,7 @@
+//Lab 1- practice by kulthum
+
+
+
 package Array;
 
 import java.util.Arrays;
